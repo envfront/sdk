@@ -1,0 +1,36 @@
+{
+  "name": "@feenv/vue",
+  "version": "0.0.0",
+  "description": "Vue 3 bindings for @feenv/core: EnvProvider, provideEnv, useEnv, useEnvValue, useEnvMeta.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "size": "bun run scripts/size.ts"
+  },
+  "peerDependencies": {
+    "@feenv/core": "workspace:*",
+    "vue": ">=3.3"
+  },
+  "devDependencies": {
+    "@feenv/core": "workspace:*",
+    "@vue/test-utils": "^2.4.6",
+    "vue": "^3.5.0"
+  }
+}

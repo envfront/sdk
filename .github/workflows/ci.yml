@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run typecheck
+      - run: bun test
+      # fails when @feenv/core/light > 8 KB gz or @feenv/core > 14 KB gz
+      - run: bun run size
+      - run: bun run build:examples
+        env:
+          FEENV_OFFLINE: "1"

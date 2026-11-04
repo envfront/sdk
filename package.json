@@ -1,0 +1,27 @@
+{
+  "name": "frontend-env-sdk",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter '@feenv/core' build && bun run --filter '@feenv/react' build && bun run --filter '@feenv/vue' build && bun run --filter '@feenv/svelte' build && bun run --filter '@feenv/vite' build && bun run --filter '@feenv/node' build",
+    "build:examples": "bun run --filter './examples/*' build",
+    "test": "bun test",
+    "typecheck": "bun run --filter './packages/*' typecheck",
+    "size": "bun run --filter '@feenv/core' size && bun run --filter '@feenv/vue' size && bun run --filter '@feenv/svelte' size",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "bun run build && changeset publish",
+    "clean": "rm -rf packages/*/dist examples/*/dist examples/*/.next"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.0",
+    "@types/bun": "^1.4.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.0",
+    "@changesets/cli": "^3.0.0"
+  }
+}

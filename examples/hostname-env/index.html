@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>feenv: environment by hostname</title>
+    <style>
+      body { font-family: system-ui; max-width: 720px; margin: 2rem auto; line-height: 1.5; }
+      code { background: #f4f4f5; padding: 0 4px; }
+      .err { color: crimson; }
+      .stale { color: darkorange; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <h1>feenv: environment by hostname</h1>
+    <p id="which"></p>
+    <p id="meta"></p>
+    <table><tbody id="values"></tbody></table>
+    <h2>Errors (<code>onStale: 'reject'</code>)</h2>
+    <ul id="errors" class="err"></ul>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

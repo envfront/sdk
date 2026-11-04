@@ -1,0 +1,50 @@
+{
+  "name": "@feenv/core",
+  "version": "0.0.0",
+  "description": "feenv runtime env client: verifies Ed25519-signed env releases, realtime updates via SSE, no rebuild.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./light": {
+      "types": "./dist/light.d.ts",
+      "import": "./dist/light.js",
+      "require": "./dist/light.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "size": "bun scripts/size.ts"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0"
+  },
+  "keywords": [
+    "env",
+    "config",
+    "frontend",
+    "ed25519",
+    "feenv"
+  ],
+  "typesVersions": {
+    "*": {
+      "light": [
+        "./dist/light.d.ts"
+      ]
+    }
+  }
+}

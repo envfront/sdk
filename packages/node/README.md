@@ -11,7 +11,7 @@ const r = await fetchEnv<{ API_URL: string }>({
   projectId: 'prj_...',
   environment: 'production',
   publicKeys: ['ed25519:...'],
-  baseUrl: 'https://cdn.feenv.dev',
+  baseUrl: 'https://cdn.envfront.app',
   cacheTtlMs: 30_000,          // serve from memory this long, then revalidate with ETag (304)
   onStale: 'warn',             // 'reject' throws when expires_at has passed
   embedded: snapshot,          // optional build-time envelope: fallback when the network fails

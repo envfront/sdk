@@ -39,7 +39,7 @@ export interface FetchEnvOptions {
   environment: string
   /** Trust anchor. "ed25519:<base64url>" strings. */
   publicKeys: readonly string[]
-  /** Delivery base URL. Default https://cdn.feenv.dev */
+  /** Delivery base URL. Default https://cdn.envfront.app */
   baseUrl?: string
   /** Serve from the in-memory cache without a request for this long. Default 30000. 0 = always revalidate (ETag). */
   cacheTtlMs?: number

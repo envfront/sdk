@@ -8,7 +8,7 @@ export interface FeenvViteOptions {
   /** Defaults to FEENV_ENV, then feenv.json environments.default, then "production". */
   environment?: string
   publicKeys?: string[]
-  /** Delivery base URL. Defaults to feenv.json cdnUrl, then https://cdn.feenv.dev */
+  /** Delivery base URL. Defaults to feenv.json cdnUrl, then https://cdn.envfront.app */
   baseUrl?: string
   /** Path (relative to root) for generated types. Default "src/feenv.d.ts". false disables. */
   typegen?: string | false

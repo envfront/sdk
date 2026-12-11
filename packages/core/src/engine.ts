@@ -88,7 +88,7 @@ export interface EnvConfig {
   onStale?: 'warn' | 'reject'
   /** Default 'localStorage'. */
   persist?: 'localStorage' | 'memory'
-  /** Delivery base URL. Default https://cdn.feenv.dev */
+  /** Delivery base URL. Default https://cdn.envfront.app */
   baseUrl?: string
   /** Max accepted payload bytes. Default 262144. */
   maxPayload?: number
@@ -135,7 +135,7 @@ export interface Env<T extends EnvValues = EnvValues> {
   close(): void
 }
 
-export const DEFAULT_BASE_URL = 'https://cdn.feenv.dev'
+export const DEFAULT_BASE_URL = 'https://cdn.envfront.app'
 const DEFAULT_POLL = 60_000
 const MIN_POLL = 5_000
 const DEFAULT_MAX_PAYLOAD = 256 * 1024

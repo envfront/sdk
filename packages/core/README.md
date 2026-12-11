@@ -14,7 +14,7 @@ export const env = createEnv<{ API_URL: string; FEATURE_X: string }>({
   pollInterval: 60_000,                    // fallback polling
   onStale: 'warn',                         // 'warn' | 'reject' when expires_at passed
   persist: 'localStorage',                 // | 'memory'
-  baseUrl: 'https://cdn.feenv.dev',
+  baseUrl: 'https://cdn.envfront.app',
 })
 
 await env.ready
@@ -32,10 +32,10 @@ env.close()
 
 ## Two entries
 
-| Entry                | Crypto                              | Verify   | Embedded apply                  | Size (min+gz) | Runtime                                   |
-| -------------------- | ----------------------------------- | -------- | ------------------------------- | ------------- | ----------------------------------------- |
-| `@feenv/core`        | `@noble/ed25519` + `@noble/hashes`  | sync     | before `createEnv` returns      | 13.1 KB       | any ES2020 runtime                        |
-| `@feenv/core/light`  | WebCrypto (SubtleCrypto Ed25519)    | async    | right after verification resolves (`ready`) | 5.6 KB | Chrome 113+, Safari 17+, Firefox 130+, Node 20+, Bun, Deno |
+| Entry               | Crypto                             | Verify | Embedded apply                              | Size (min+gz) | Runtime                                                    |
+| ------------------- | ---------------------------------- | ------ | ------------------------------------------- | ------------- | ---------------------------------------------------------- |
+| `@feenv/core`       | `@noble/ed25519` + `@noble/hashes` | sync   | before `createEnv` returns                  | 13.1 KB       | any ES2020 runtime                                         |
+| `@feenv/core/light` | WebCrypto (SubtleCrypto Ed25519)   | async  | right after verification resolves (`ready`) | 5.6 KB        | Chrome 113+, Safari 17+, Firefox 130+, Node 20+, Bun, Deno |
 
 Same API, same rules, same tests. Pick `light` when bundle size matters and your browser floor supports Ed25519 in WebCrypto; on a runtime without it every release is rejected with reason `unsupported` and `env.all()` stays empty (misconfiguration, not a data problem; it is reported, never thrown). The default entry applies `embedded` synchronously, so the first render already has values; with `light`, render after `await env.ready` (or use `<EnvProvider fallback>` from `@feenv/react`).
 

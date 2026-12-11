@@ -8,7 +8,7 @@ const env = createEnv({
   projectId: 'prj_01HX8KTESTVECTOR',
   environment, // resolved once at creation
   publicKeys: ['ed25519:Pqto9XgF2hOAAEm64lw8b8x2MHTMy3gPPv65CDSV81c'],
-  baseUrl: import.meta.env.VITE_FEENV_CDN ?? 'http://localhost:8081',
+  baseUrl: import.meta.env.VITE_FEENV_CDN ?? 'http://localhost:45089',
   onStale: 'reject', // an expired release is never applied; the error list shows `stale`
   devOverrides: import.meta.env.DEV, // override() + ?__feenv_env=staging in dev only
 })

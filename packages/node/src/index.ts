@@ -1,7 +1,7 @@
-// @feenv/node: verified env for servers, SSR and edge runtimes.
+// @envfront/node: verified env for servers, SSR and edge runtimes.
 //
 //   fetchEnv()      one-shot: fetch latest, verify, cache per (baseUrl, project, env) with TTL + ETag.
-//   createNodeEnv() long-lived: @feenv/core engine in polling mode (no SSE, no localStorage).
+//   createNodeEnv() long-lived: @envfront/core engine in polling mode (no SSE, no localStorage).
 //
 // Same verification rules as the browser SDK; the public key is the trust anchor.
 import {
@@ -17,20 +17,20 @@ import {
   type EnvValues,
   type KeySet,
   type VerifyReason,
-} from '@feenv/core'
+} from '@envfront/core'
 
-export type { Env, EnvConfig, Envelope, EnvValues, VerifyReason } from '@feenv/core'
+export type { Env, EnvConfig, Envelope, EnvValues, VerifyReason } from '@envfront/core'
 
 export type FetchEnvReason = VerifyReason | 'network' | 'not_found' | 'no_source'
 
-export class FeenvVerifyError extends Error {
+export class EnvfrontVerifyError extends Error {
   constructor(
     public readonly reason: FetchEnvReason,
     message: string,
     public readonly status?: number,
   ) {
     super(message)
-    this.name = 'FeenvVerifyError'
+    this.name = 'EnvfrontVerifyError'
   }
 }
 
@@ -129,10 +129,10 @@ function toResult<T extends EnvValues>(e: CacheEntry, source: FetchEnvSource): F
   }
 }
 
-/** Verifies an envelope against the current cache entry (rollback floor). Throws FeenvVerifyError. */
+/** Verifies an envelope against the current cache entry (rollback floor). Throws EnvfrontVerifyError. */
 function verifyInto(envelope: Envelope, keys: KeySet, o: FetchEnvOptions, current: CacheEntry | undefined, etag: string): CacheEntry {
   const v = verifyEnvelope(envelope, keys)
-  if (!v.ok) throw new FeenvVerifyError(v.reason, v.message)
+  if (!v.ok) throw new EnvfrontVerifyError(v.reason, v.message)
   const { payload, bytes, hash } = v.value
   const c = checkPayload(payload, bytes, {
     project: o.projectId,
@@ -144,7 +144,7 @@ function verifyInto(envelope: Envelope, keys: KeySet, o: FetchEnvOptions, curren
   if (!c.ok) {
     // Same version re-served: keep what we have.
     if (c.reason === 'rollback' && current && payload.version === current.version) return { ...current, fetchedAt: Date.now() }
-    throw new FeenvVerifyError(c.reason, c.message)
+    throw new EnvfrontVerifyError(c.reason, c.message)
   }
   return {
     envelope,
@@ -161,11 +161,11 @@ function verifyInto(envelope: Envelope, keys: KeySet, o: FetchEnvOptions, curren
 /**
  * Fetches and verifies the latest release. Resolution order:
  * cache (within TTL) → network with If-None-Match → on network failure: cache (any age) → embedded.
- * `offline: true` skips the network. Throws FeenvVerifyError when nothing verifiable is available.
+ * `offline: true` skips the network. Throws EnvfrontVerifyError when nothing verifiable is available.
  */
 export async function fetchEnv<T extends EnvValues = EnvValues>(o: FetchEnvOptions): Promise<FetchEnvResult<T>> {
-  if (!o || !o.projectId || !o.environment) throw new Error('feenv: projectId and environment required')
-  if (!Array.isArray(o.publicKeys) || o.publicKeys.length === 0) throw new Error('feenv: publicKeys required')
+  if (!o || !o.projectId || !o.environment) throw new Error('envfront: projectId and environment required')
+  if (!Array.isArray(o.publicKeys) || o.publicKeys.length === 0) throw new Error('envfront: publicKeys required')
   const keys = keysFor(o.publicKeys)
   const baseUrl = (o.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '')
   // Cache entries are bound to the trust anchor: a different publicKeys set must never
@@ -177,7 +177,7 @@ export async function fetchEnv<T extends EnvValues = EnvValues>(o: FetchEnvOptio
 
   const embedded = parseEmbedded(o.embedded)
   const fromEmbedded = (): FetchEnvResult<T> => {
-    if (!embedded) throw new FeenvVerifyError('no_source', 'no release available: network unavailable and no embedded release')
+    if (!embedded) throw new EnvfrontVerifyError('no_source', 'no release available: network unavailable and no embedded release')
     const e = verifyInto(embedded, keys, o, current, '')
     if (current && e.version <= current.version) return toResult<T>(current, 'cache')
     return toResult<T>(e, 'embedded')
@@ -202,7 +202,7 @@ export async function fetchEnv<T extends EnvValues = EnvValues>(o: FetchEnvOptio
     } catch (err) {
       if (current) return toResult<T>(current, 'cache')
       if (embedded) return fromEmbedded()
-      throw new FeenvVerifyError('network', err instanceof Error ? err.message : String(err))
+      throw new EnvfrontVerifyError('network', err instanceof Error ? err.message : String(err))
     }
     if (res.status === 304 && current) {
       current.fetchedAt = Date.now()
@@ -210,21 +210,21 @@ export async function fetchEnv<T extends EnvValues = EnvValues>(o: FetchEnvOptio
     }
     if (res.status === 404) {
       if (current) return toResult<T>(current, 'cache')
-      throw new FeenvVerifyError('not_found', 'no release published for this environment', 404)
+      throw new EnvfrontVerifyError('not_found', 'no release published for this environment', 404)
     }
     if (!res.ok) {
       if (current) return toResult<T>(current, 'cache')
       if (embedded) return fromEmbedded()
-      throw new FeenvVerifyError('network', `HTTP ${res.status}`, res.status)
+      throw new EnvfrontVerifyError('network', `HTTP ${res.status}`, res.status)
     }
     const maxPayload = o.maxPayload ?? 256 * 1024
     const declared = Number(res.headers.get('content-length') ?? 0)
-    if (declared > maxPayload * 2) throw new FeenvVerifyError('too_large', `latest body ${declared} bytes exceeds ${maxPayload * 2}`, res.status)
+    if (declared > maxPayload * 2) throw new EnvfrontVerifyError('too_large', `latest body ${declared} bytes exceeds ${maxPayload * 2}`, res.status)
     let body: Envelope
     try {
       body = (await res.json()) as Envelope
     } catch {
-      throw new FeenvVerifyError('bad_format', 'latest is not JSON', res.status)
+      throw new EnvfrontVerifyError('bad_format', 'latest is not JSON', res.status)
     }
     const entry = verifyInto(body, keys, o, current, res.headers.get('etag') ?? '')
     cache.set(key, entry)
@@ -237,7 +237,7 @@ export async function fetchEnv<T extends EnvValues = EnvValues>(o: FetchEnvOptio
 export type NodeEnvConfig = Omit<EnvConfig, 'realtime' | 'persist' | 'EventSource' | 'storage' | 'allowQueryOverride'>
 
 /**
- * Long-lived env for servers: the @feenv/core engine in polling mode. Timers are unref'd so
+ * Long-lived env for servers: the @envfront/core engine in polling mode. Timers are unref'd so
  * they never keep the process alive. `pollInterval` default 60s (min 5s).
  */
 export function createNodeEnv<T extends EnvValues = EnvValues>(config: NodeEnvConfig): Env<T> {

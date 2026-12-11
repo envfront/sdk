@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "frontend-env-sdk",
+      "name": "envfront-sdk",
       "devDependencies": {
         "@changesets/cli": "^3.0.0",
         "@happy-dom/global-registrator": "^21.0.0",
@@ -16,7 +16,7 @@
       "name": "example-hostname-env",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^5.9.0",
@@ -27,9 +27,9 @@
       "name": "example-next-app",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
-        "@feenv/node": "workspace:*",
-        "@feenv/react": "workspace:*",
+        "@envfront/core": "workspace:*",
+        "@envfront/node": "workspace:*",
+        "@envfront/react": "workspace:*",
         "next": "^16.0.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
@@ -45,12 +45,12 @@
       "name": "example-svelte-vite",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
-        "@feenv/svelte": "workspace:*",
+        "@envfront/core": "workspace:*",
+        "@envfront/svelte": "workspace:*",
         "svelte": "^5.0.0",
       },
       "devDependencies": {
-        "@feenv/vite": "workspace:*",
+        "@envfront/vite": "workspace:*",
         "@sveltejs/vite-plugin-svelte": "^6.0.0",
         "vite": "^8.0.0",
       },
@@ -59,13 +59,13 @@
       "name": "example-vite-react",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
-        "@feenv/react": "workspace:*",
+        "@envfront/core": "workspace:*",
+        "@envfront/react": "workspace:*",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
       },
       "devDependencies": {
-        "@feenv/vite": "workspace:*",
+        "@envfront/vite": "workspace:*",
         "@types/react": "^19.0.0",
         "@types/react-dom": "^19.0.0",
         "@vitejs/plugin-react": "^6.0.0",
@@ -76,18 +76,18 @@
       "name": "example-vue-vite",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
-        "@feenv/vue": "workspace:*",
+        "@envfront/core": "workspace:*",
+        "@envfront/vue": "workspace:*",
         "vue": "^3.5.0",
       },
       "devDependencies": {
-        "@feenv/vite": "workspace:*",
+        "@envfront/vite": "workspace:*",
         "@vitejs/plugin-vue": "^6.0.0",
         "vite": "^8.0.0",
       },
     },
     "packages/core": {
-      "name": "@feenv/core",
+      "name": "@envfront/core",
       "version": "0.0.0",
       "dependencies": {
         "@noble/ed25519": "^3.2.0",
@@ -95,17 +95,17 @@
       },
     },
     "packages/node": {
-      "name": "@feenv/node",
+      "name": "@envfront/node",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
       },
     },
     "packages/react": {
-      "name": "@feenv/react",
+      "name": "@envfront/react",
       "version": "0.0.0",
       "devDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "@testing-library/dom": "^10.4.0",
         "@testing-library/react": "^16.3.0",
         "@types/react": "^19.0.0",
@@ -114,27 +114,27 @@
         "react-dom": "^19.0.0",
       },
       "peerDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "react": ">=18",
       },
     },
     "packages/svelte": {
-      "name": "@feenv/svelte",
+      "name": "@envfront/svelte",
       "version": "0.0.0",
       "devDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "svelte": "^5.0.0",
       },
       "peerDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "svelte": ">=4",
       },
     },
     "packages/vite": {
-      "name": "@feenv/vite",
+      "name": "@envfront/vite",
       "version": "0.0.0",
       "dependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
       },
       "devDependencies": {
         "vite": "^8.0.0",
@@ -144,15 +144,15 @@
       },
     },
     "packages/vue": {
-      "name": "@feenv/vue",
+      "name": "@envfront/vue",
       "version": "0.0.0",
       "devDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "@vue/test-utils": "^2.4.6",
         "vue": "^3.5.0",
       },
       "peerDependencies": {
-        "@feenv/core": "workspace:*",
+        "@envfront/core": "workspace:*",
         "vue": ">=3.3",
       },
     },
@@ -258,17 +258,17 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@feenv/core": ["@feenv/core@workspace:packages/core"],
+    "@envfront/core": ["@envfront/core@workspace:packages/core"],
 
-    "@feenv/node": ["@feenv/node@workspace:packages/node"],
+    "@envfront/node": ["@envfront/node@workspace:packages/node"],
 
-    "@feenv/react": ["@feenv/react@workspace:packages/react"],
+    "@envfront/react": ["@envfront/react@workspace:packages/react"],
 
-    "@feenv/svelte": ["@feenv/svelte@workspace:packages/svelte"],
+    "@envfront/svelte": ["@envfront/svelte@workspace:packages/svelte"],
 
-    "@feenv/vite": ["@feenv/vite@workspace:packages/vite"],
+    "@envfront/vite": ["@envfront/vite@workspace:packages/vite"],
 
-    "@feenv/vue": ["@feenv/vue@workspace:packages/vue"],
+    "@envfront/vue": ["@envfront/vue@workspace:packages/vue"],
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 

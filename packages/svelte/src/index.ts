@@ -1,9 +1,9 @@
 import { getContext, setContext } from 'svelte'
 import { readable, type Readable } from 'svelte/store'
-import type { Env, EnvMeta, EnvSnapshot, EnvValues } from '@feenv/core'
+import type { Env, EnvMeta, EnvSnapshot, EnvValues } from '@envfront/core'
 
 /** Context key shared with EnvProvider.svelte (Symbol.for so the .svelte file needs no import). */
-export const ENV_CONTEXT_KEY: symbol = Symbol.for('feenv.env')
+export const ENV_CONTEXT_KEY: symbol = Symbol.for('envfront.env')
 
 /** Put an Env into Svelte context (call during component init). */
 export function setEnvContext<T extends EnvValues = EnvValues>(env: Env<T>): Env<T> {
@@ -14,7 +14,7 @@ export function setEnvContext<T extends EnvValues = EnvValues>(env: Env<T>): Env
 /** Read the Env from context; throws when none was provided. */
 export function getEnvContext<T extends EnvValues = EnvValues>(): Env<T> {
   const env = getContext<Env<T> | undefined>(ENV_CONTEXT_KEY)
-  if (!env) throw new Error('feenv: no Env in context; wrap the tree in <EnvProvider> or call setEnvContext(env)')
+  if (!env) throw new Error('envfront: no Env in context; wrap the tree in <EnvProvider> or call setEnvContext(env)')
   return env
 }
 

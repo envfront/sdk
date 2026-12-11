@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { useEnv, useEnvMeta } from '@feenv/vue'
-import type { EnvError, EnvGap } from '@feenv/core'
+import { useEnv, useEnvMeta } from '@envfront/vue'
+import type { EnvError, EnvGap } from '@envfront/core'
 import { env } from './env'
 
 const snap = useEnv()
@@ -22,7 +22,7 @@ onUnmounted(() => offs.forEach((off) => off()))
 
 <template>
   <main style="font-family: system-ui; max-width: 720px; margin: 2rem auto; line-height: 1.5">
-    <h1>feenv vue example</h1>
+    <h1>envfront vue example</h1>
     <p>
       <strong>{{ env.projectId }}</strong> / {{ env.environment }} · version <code>{{ snap.version }}</code> · hash <code>{{ snap.hash.slice(0, 19) }}…</code>
       · source <code>{{ meta.source }}</code>

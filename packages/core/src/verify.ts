@@ -25,12 +25,12 @@ ed.hashes.sha512 = sha512
 
 export * from './format'
 
-/** "k_" + first 8 hex chars of sha256(pub). Matches pkg/bundle.KID. */
+/** "k_" + first 8 hex chars of sha256(pub). Matches bundle.KID. */
 export function kid(pub: Uint8Array): string {
   return KID_PREFIX + bytesToHex(sha256(pub)).slice(0, 8)
 }
 
-/** "sha256:<hex>" of raw payload bytes. Matches pkg/bundle.Hash. */
+/** "sha256:<hex>" of raw payload bytes. Matches bundle.Hash. */
 export function hashPayload(bytes: Uint8Array): string {
   return HASH_PREFIX + bytesToHex(sha256(bytes))
 }

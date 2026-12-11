@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
-import { createEnv, type Env } from '@feenv/core'
+import { createEnv, type Env } from '@envfront/core'
 import { EnvProvider, provideEnv, useEnv, useEnvMeta, useEnvValue } from '../src/index'
 import { makePayload, PROJECT, ENV, PUBLIC_KEY, sign, MemoryStorage } from '../../core/test/helpers'
 
@@ -37,7 +37,7 @@ const Child = defineComponent({
   },
 })
 
-describe('@feenv/vue', () => {
+describe('@envfront/vue', () => {
   test('renders fallback until ready, then values; updates on change', async () => {
     const v1 = sign(makePayload({ version: 1 }))
     let resolveFetch: (r: Response) => void = () => {}

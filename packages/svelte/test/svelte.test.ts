@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { get } from 'svelte/store'
-import { createEnv, type Env } from '@feenv/core'
+import { createEnv, type Env } from '@envfront/core'
 import { envMeta, envReady, envStore, envValue, ready } from '../src/index'
 import { makePayload, PROJECT, ENV, PUBLIC_KEY, sign, MemoryStorage } from '../../core/test/helpers'
 
@@ -28,7 +28,7 @@ function counted<T extends Record<string, string>>(env: Env<T>): { env: Env<T>; 
 
 const embedded = () => createEnv<Values>({ projectId: PROJECT, environment: ENV, publicKeys: [PUBLIC_KEY], embedded: sign(makePayload()), autoStart: false, storage: new MemoryStorage(), devOverrides: true })
 
-describe('@feenv/svelte', () => {
+describe('@envfront/svelte', () => {
   test('envStore / envValue / envMeta reflect the env and update on change', () => {
     const base = embedded()
     const { env, live } = counted(base)

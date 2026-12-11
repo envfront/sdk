@@ -8,5 +8,5 @@ export default defineConfig({
   clean: true,
   target: 'node18',
   platform: 'node',
-  external: ['vite', '@feenv/core'],
+  external: ['vite', '@envfront/core'],
 })

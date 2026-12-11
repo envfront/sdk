@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { EnvProvider } from '@feenv/vue'
+import { EnvProvider } from '@envfront/vue'
 import { env } from './env'
 import Page from './Page.vue'
 </script>

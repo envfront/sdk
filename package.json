@@ -1,5 +1,5 @@
 {
-  "name": "frontend-env-sdk",
+  "name": "envfront-sdk",
   "private": true,
   "version": "0.0.0",
   "workspaces": [
@@ -7,11 +7,11 @@
     "examples/*"
   ],
   "scripts": {
-    "build": "bun run --filter '@feenv/core' build && bun run --filter '@feenv/react' build && bun run --filter '@feenv/vue' build && bun run --filter '@feenv/svelte' build && bun run --filter '@feenv/vite' build && bun run --filter '@feenv/node' build",
+    "build": "bun run --filter '@envfront/core' build && bun run --filter '@envfront/react' build && bun run --filter '@envfront/vue' build && bun run --filter '@envfront/svelte' build && bun run --filter '@envfront/vite' build && bun run --filter '@envfront/node' build",
     "build:examples": "bun run --filter './examples/*' build",
     "test": "bun test",
     "typecheck": "bun run --filter './packages/*' typecheck",
-    "size": "bun run --filter '@feenv/core' size && bun run --filter '@feenv/vue' size && bun run --filter '@feenv/svelte' size",
+    "size": "bun run --filter '@envfront/core' size && bun run --filter '@envfront/vue' size && bun run --filter '@envfront/svelte' size",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "bun run build && changeset publish",

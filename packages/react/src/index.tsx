@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import type { Env, EnvSnapshot, EnvValues } from '@feenv/core'
+import type { Env, EnvSnapshot, EnvValues } from '@envfront/core'
 
 const EnvContext = createContext<Env<EnvValues> | null>(null)
 
@@ -34,7 +34,7 @@ export function EnvProvider<T extends EnvValues = EnvValues>({ env, fallback = n
 export function useEnvInstance<T extends EnvValues = EnvValues>(env?: Env<T>): Env<T> {
   const ctx = useContext(EnvContext)
   const e = env ?? (ctx as unknown as Env<T> | null)
-  if (!e) throw new Error('feenv: useEnv must be used inside <EnvProvider> or be given an env')
+  if (!e) throw new Error('envfront: useEnv must be used inside <EnvProvider> or be given an env')
   return e
 }
 

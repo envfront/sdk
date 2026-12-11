@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/svelte",
+  "name": "@envfront/svelte",
   "version": "0.0.0",
-  "description": "Svelte stores and EnvProvider for @feenv/core.",
+  "description": "Svelte stores and EnvProvider for @envfront/core.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -34,11 +34,11 @@
     "size": "bun run scripts/size.ts"
   },
   "peerDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "svelte": ">=4"
   },
   "devDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "svelte": "^5.0.0"
   }
 }

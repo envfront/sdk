@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { clearCache, createNodeEnv, fetchEnv, FeenvVerifyError } from '../src/index'
+import { clearCache, createNodeEnv, fetchEnv, EnvfrontVerifyError } from '../src/index'
 import { hashPayload } from '../../core/src/verify'
 import { b64urlEncode } from '../../core/src/base64url'
 import { ENV, envelopeBytes, json, makePayload, mockFetch, NOW, PROJECT, PUBLIC_KEY, sign, tick } from '../../core/test/helpers'
@@ -36,11 +36,11 @@ describe('fetchEnv', () => {
     expect(r.values.UNICODE).toBe('xin chào <b>&</b>')
   })
 
-  test('tampered -> FeenvVerifyError bad_sig', async () => {
+  test('tampered -> EnvfrontVerifyError bad_sig', async () => {
     const tam = { ...v1, payload: b64urlEncode(new TextEncoder().encode(new TextDecoder().decode(envelopeBytes(v1)).replace('api.', 'evil.'))) }
     const { fn } = mockFetch(() => json(tam))
     const err = await fetchEnv({ ...base, fetch: fn }).catch((e) => e)
-    expect(err).toBeInstanceOf(FeenvVerifyError)
+    expect(err).toBeInstanceOf(EnvfrontVerifyError)
     expect(err.reason).toBe('bad_sig')
   })
 

@@ -1,8 +1,8 @@
-// Light entry (@feenv/core/light): WebCrypto Ed25519 + SHA-256, zero dependencies.
+// Light entry (@envfront/core/light): WebCrypto Ed25519 + SHA-256, zero dependencies.
 // Verification is asynchronous: the embedded release is applied right after its
 // verification resolves (usually within a millisecond), then `ready` resolves.
 // If this runtime lacks Ed25519 in SubtleCrypto, every release is rejected with
-// reason `unsupported`; use the default entry (`@feenv/core`) there.
+// reason `unsupported`; use the default entry (`@envfront/core`) there.
 import { createEnvWith, validateConfig, type Env, type EnvConfig, type EnvValues } from './engine'
 import { createVerifier, type SubtleLike } from './webcrypto'
 

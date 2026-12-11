@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { act, render, screen } from '@testing-library/react'
-import { createEnv } from '@feenv/core'
+import { createEnv } from '@envfront/core'
 import { EnvProvider, useEnv, useEnvValue } from '../src/index'
 import { makePayload, PROJECT, ENV, PUBLIC_KEY, sign, MemoryStorage } from '../../core/test/helpers'
 
@@ -17,7 +17,7 @@ function App() {
   )
 }
 
-describe('@feenv/react', () => {
+describe('@envfront/react', () => {
   test('renders fallback until ready, then values; updates on change', async () => {
     const v1 = sign(makePayload({ version: 1 }))
     let resolveFetch: (r: Response) => void = () => {}

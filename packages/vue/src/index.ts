@@ -10,10 +10,10 @@ import {
   type PropType,
   type ShallowRef,
 } from 'vue'
-import type { Env, EnvMeta, EnvSnapshot, EnvValues } from '@feenv/core'
+import type { Env, EnvMeta, EnvSnapshot, EnvValues } from '@envfront/core'
 
 /** Injection key used by provideEnv / EnvProvider. */
-export const ENV_KEY: InjectionKey<Env<EnvValues>> = Symbol.for('feenv.env') as InjectionKey<Env<EnvValues>>
+export const ENV_KEY: InjectionKey<Env<EnvValues>> = Symbol.for('envfront.env') as InjectionKey<Env<EnvValues>>
 
 /** Provide an Env to the component subtree (call inside setup()). */
 export function provideEnv<T extends EnvValues = EnvValues>(env: Env<T>): void {
@@ -23,7 +23,7 @@ export function provideEnv<T extends EnvValues = EnvValues>(env: Env<T>): void {
 /** Returns the Env from injection (or the explicitly passed one). */
 export function useEnvInstance<T extends EnvValues = EnvValues>(env?: Env<T>): Env<T> {
   const e = env ?? (inject(ENV_KEY, null) as unknown as Env<T> | null)
-  if (!e) throw new Error('feenv: useEnv must be used inside <EnvProvider> / after provideEnv(), or be given an env')
+  if (!e) throw new Error('envfront: useEnv must be used inside <EnvProvider> / after provideEnv(), or be given an env')
   return e
 }
 
@@ -89,7 +89,7 @@ export function useEnvReady<T extends EnvValues = EnvValues>(env?: Env<T>): Shal
  * Usage: <EnvProvider :env="env"><template #fallback>Loading…</template><App /></EnvProvider>
  */
 export const EnvProvider = defineComponent({
-  name: 'FeenvEnvProvider',
+  name: 'EnvfrontEnvProvider',
   props: {
     env: { type: Object as PropType<Env<EnvValues>>, required: true },
   },

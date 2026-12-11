@@ -1,11 +1,11 @@
-# @feenv/react
+# @envfront/react
 
-React bindings for `@feenv/core` (React ≥ 18, `useSyncExternalStore`).
+React bindings for `@envfront/core` (React ≥ 18, `useSyncExternalStore`).
 
 ```tsx
-import { EnvProvider, useEnv, useEnvValue } from '@feenv/react'
+import { EnvProvider, useEnv, useEnvValue } from '@envfront/react'
 
-<EnvProvider env={env} fallback={<Splash />}>   // waits env.ready (needed with @feenv/core/light)
+<EnvProvider env={env} fallback={<Splash />}>   // waits env.ready (needed with @envfront/core/light)
   <App />
 </EnvProvider>
 
@@ -14,4 +14,4 @@ const { values, version, hash } = useEnv()       // whole snapshot
 const env = useEnvInstance()                     // the Env: env.meta, env.on('stale'), ...
 ```
 
-Works with both `@feenv/core` entries. For Next.js app router see `examples/next-app`: the server verifies with `@feenv/node` and passes the envelope to a client component as `embedded`.
+Works with both `@envfront/core` entries. For Next.js app router see `examples/next-app`: the server verifies with `@envfront/node` and passes the envelope to a client component as `embedded`.

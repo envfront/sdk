@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/vite",
+  "name": "@envfront/vite",
   "version": "0.0.0",
-  "description": "Vite plugin for feenv: embeds the latest verified release at build time and generates key types.",
+  "description": "Vite plugin for envfront: embeds the latest verified release at build time and generates key types.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -24,7 +24,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@feenv/core": "workspace:*"
+    "@envfront/core": "workspace:*"
   },
   "peerDependencies": {
     "vite": ">=5"

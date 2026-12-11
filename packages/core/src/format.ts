@@ -3,7 +3,7 @@
 import { b64urlDecode, b64urlEncode } from './base64url'
 
 /** Prepended to payload bytes before signing (domain separation). */
-export const DOMAIN = 'feenv/release/v1\n'
+export const DOMAIN = 'envfront/release/v1\n'
 export const FORMAT_VERSION = 1
 export const PUBLIC_KEY_PREFIX = 'ed25519:'
 export const HASH_PREFIX = 'sha256:'

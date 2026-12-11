@@ -54,13 +54,13 @@ async function sha256(subtle: SubtleLike, data: Uint8Array): Promise<Uint8Array>
 
 /** "k_" + first 8 hex chars of sha256(pub). Async WebCrypto variant. */
 export async function kid(pub: Uint8Array, subtle: SubtleLike | undefined = defaultSubtle()): Promise<string> {
-  if (!subtle) throw new Error('feenv: WebCrypto unavailable')
+  if (!subtle) throw new Error('envfront: WebCrypto unavailable')
   return KID_PREFIX + bytesToHex(await sha256(subtle, pub)).slice(0, 8)
 }
 
 /** "sha256:<hex>" of raw payload bytes. Async WebCrypto variant. */
 export async function hashPayload(bytes: Uint8Array, subtle: SubtleLike | undefined = defaultSubtle()): Promise<string> {
-  if (!subtle) throw new Error('feenv: WebCrypto unavailable')
+  if (!subtle) throw new Error('envfront: WebCrypto unavailable')
   return HASH_PREFIX + bytesToHex(await sha256(subtle, bytes))
 }
 

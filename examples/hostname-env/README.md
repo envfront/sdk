@@ -10,5 +10,5 @@ Also sets `onStale: 'reject'`: a release whose `expires_at` has passed is never 
 
 ```sh
 bun run build      # offline, no embed
-bun run dev        # ?__feenv_env=staging switches env in dev
+bun run dev        # ?__envfront_env=staging switches env in dev
 ```

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export const metadata = { title: 'feenv next example' }
+export const metadata = { title: 'envfront next example' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

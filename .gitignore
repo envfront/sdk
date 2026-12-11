@@ -4,5 +4,5 @@ dist/
 *.tsbuildinfo
 .DS_Store
 *.tgz
-.feenv/
-!examples/*/.feenv/
+.envfront/
+!examples/*/.envfront/

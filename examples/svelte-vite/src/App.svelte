@@ -1,5 +1,5 @@
 <script lang="ts">
-  import EnvProvider from '@feenv/svelte/EnvProvider.svelte'
+  import EnvProvider from '@envfront/svelte/EnvProvider.svelte'
   import Page from './Page.svelte'
   import { env } from './env'
 </script>

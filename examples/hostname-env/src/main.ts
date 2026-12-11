@@ -1,16 +1,16 @@
 // Picks the environment at runtime from the hostname: the same build serves
 // staging.example.com and example.com. Rejects releases whose expires_at has passed.
-import { createEnv, type EnvError } from '@feenv/core'
+import { createEnv, type EnvError } from '@envfront/core'
 
 const environment = () => (location.hostname.startsWith('staging') ? 'staging' : 'production')
 
 const env = createEnv({
   projectId: 'prj_01HX8KTESTVECTOR',
   environment, // resolved once at creation
-  publicKeys: ['ed25519:Pqto9XgF2hOAAEm64lw8b8x2MHTMy3gPPv65CDSV81c'],
-  baseUrl: import.meta.env.VITE_FEENV_CDN ?? 'http://localhost:45089',
+  publicKeys: ['ed25519:VfL0KH0RHav_3TIEC4ihThj8-cp6QI0Tc1AzWqECB8I'],
+  baseUrl: import.meta.env.VITE_ENVFRONT_CDN ?? 'http://localhost:45089',
   onStale: 'reject', // an expired release is never applied; the error list shows `stale`
-  devOverrides: import.meta.env.DEV, // override() + ?__feenv_env=staging in dev only
+  devOverrides: import.meta.env.DEV, // override() + ?__envfront_env=staging in dev only
 })
 
 const $ = (id: string) => document.getElementById(id)!

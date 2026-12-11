@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/node",
+  "name": "@envfront/node",
   "version": "0.0.0",
-  "description": "feenv for servers and edge: fetch + verify a signed release with caching, or a long-lived polling env.",
+  "description": "envfront for servers and edge: fetch + verify a signed release with caching, or a long-lived polling env.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -27,7 +27,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@feenv/core": "workspace:*"
+    "@envfront/core": "workspace:*"
   },
   "keywords": [
     "env",
@@ -35,6 +35,6 @@
     "ssr",
     "edge",
     "ed25519",
-    "feenv"
+    "envfront"
   ]
 }

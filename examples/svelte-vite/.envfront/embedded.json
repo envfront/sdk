@@ -1,0 +1,10 @@
+{
+  "projectId": "prj_01HX8KTESTVECTOR",
+  "environment": "production",
+  "fetched_at": "2026-11-04T00:00:00Z",
+  "envelope": {
+    "payload": "eyJ2IjoxLCJwcm9qZWN0IjoicHJqXzAxSFg4S1RFU1RWRUNUT1IiLCJlbnYiOiJwcm9kdWN0aW9uIiwidmVyc2lvbiI6MywiaXNzdWVkX2F0IjoxNzMwNzAwMDMwLCJleHBpcmVzX2F0IjpudWxsLCJwcmV2Ijoic2hhMjU2OmQzNGNlNjg1YjIyZGY2NDlhOWUxNDRlNzAwNmI1MjcwMzMwNmM0NzliOGY4ZDA3MGJmMzk0YzhmZDhkMDkzMTUiLCJraWQiOiJrXzg4ZDgxOWM3IiwidmFsdWVzIjp7IkFQSV9VUkwiOiJodHRwczovL2FwaS5leGFtcGxlLmNvbSIsIkZFQVRVUkVfWCI6InRydWUiLCJVTklDT0RFIjoieGluIGNow6BvIDxiPiY8L2I-In19",
+    "sig": "Co_xoipMkOsloATZm3cfx_8_nn94uX687uEuotudW5OTO-1FnMOxUJhaMlDoVY__jn-X-ENSUgp2UZRkT1iiBQ",
+    "kid": "k_88d819c7"
+  }
+}

@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@feenv/core", "@feenv/react", "@feenv/vite", "@feenv/node"]],
+  "linked": [["@envfront/core", "@envfront/react", "@envfront/vite", "@envfront/node"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

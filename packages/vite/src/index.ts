@@ -1,31 +1,31 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import type { Plugin } from 'vite'
-import { DEFAULT_BASE_URL, newKeySet, verifyEnvelope, type Envelope } from '@feenv/core'
+import { DEFAULT_BASE_URL, newKeySet, verifyEnvelope, type Envelope } from '@envfront/core'
 
-export interface FeenvViteOptions {
+export interface EnvfrontViteOptions {
   projectId?: string
-  /** Defaults to FEENV_ENV, then feenv.json environments.default, then "production". */
+  /** Defaults to ENVFRONT_ENV, then envfront.json environments.default, then "production". */
   environment?: string
   publicKeys?: string[]
-  /** Delivery base URL. Defaults to feenv.json cdnUrl, then https://cdn.envfront.app */
+  /** Delivery base URL. Defaults to envfront.json cdnUrl, then https://cdn.envfront.app */
   baseUrl?: string
-  /** Path (relative to root) for generated types. Default "src/feenv.d.ts". false disables. */
+  /** Path (relative to root) for generated types. Default "src/envfront.d.ts". false disables. */
   typegen?: string | false
-  /** feenv.json path relative to root. Default "feenv.json". false disables. */
+  /** envfront.json path relative to root. Default "envfront.json". false disables. */
   configFile?: string | false
-  /** Use only the local cache (.feenv/embedded.json). Also FEENV_OFFLINE=1. */
+  /** Use only the local cache (.envfront/embedded.json). Also ENVFRONT_OFFLINE=1. */
   offline?: boolean
   /** Do not fail the build when nothing can be embedded (network down, no cache). Default false. */
   optional?: boolean
-  /** Cache file relative to root. Default ".feenv/embedded.json". */
+  /** Cache file relative to root. Default ".envfront/embedded.json". */
   cacheFile?: string
   /** Injectable for tests. */
   fetch?: typeof fetch
   logger?: { warn(msg: string): void; info(msg: string): void }
 }
 
-interface FeenvJson {
+interface EnvfrontJson {
   projectId?: string
   environments?: { default?: string }
   publicKeys?: string[]
@@ -51,42 +51,42 @@ interface CacheFile {
   envelope: Envelope
 }
 
-export const EMBEDDED_GLOBAL = '__FEENV_EMBEDDED__'
-export const CONFIG_GLOBAL = '__FEENV_CONFIG__'
+export const EMBEDDED_GLOBAL = '__ENVFRONT_EMBEDDED__'
+export const CONFIG_GLOBAL = '__ENVFRONT_CONFIG__'
 
 function readJson<T>(path: string): T | null {
   if (!existsSync(path)) return null
   try {
     return JSON.parse(readFileSync(path, 'utf8')) as T
   } catch (e) {
-    throw new Error(`[feenv] cannot parse ${path}: ${(e as Error).message}`)
+    throw new Error(`[envfront] cannot parse ${path}: ${(e as Error).message}`)
   }
 }
 
-export function resolveOptions(root: string, opts: FeenvViteOptions): Resolved {
-  const file = opts.configFile === false ? null : readJson<FeenvJson>(resolve(root, opts.configFile ?? 'feenv.json'))
+export function resolveOptions(root: string, opts: EnvfrontViteOptions): Resolved {
+  const file = opts.configFile === false ? null : readJson<EnvfrontJson>(resolve(root, opts.configFile ?? 'envfront.json'))
   const projectId = opts.projectId ?? file?.projectId
   const publicKeys = opts.publicKeys ?? file?.publicKeys
-  if (!projectId) throw new Error('[feenv] projectId missing (option or feenv.json)')
-  if (!publicKeys || publicKeys.length === 0) throw new Error('[feenv] publicKeys missing (option or feenv.json)')
+  if (!projectId) throw new Error('[envfront] projectId missing (option or envfront.json)')
+  if (!publicKeys || publicKeys.length === 0) throw new Error('[envfront] publicKeys missing (option or envfront.json)')
   return {
     projectId,
-    environment: opts.environment ?? process.env.FEENV_ENV ?? file?.environments?.default ?? 'production',
+    environment: opts.environment ?? process.env.ENVFRONT_ENV ?? file?.environments?.default ?? 'production',
     publicKeys,
     baseUrl: (opts.baseUrl ?? file?.cdnUrl ?? file?.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ''),
-    typegen: opts.typegen === undefined ? 'src/feenv.d.ts' : opts.typegen,
-    cacheFile: opts.cacheFile ?? '.feenv/embedded.json',
-    offline: opts.offline ?? process.env.FEENV_OFFLINE === '1',
+    typegen: opts.typegen === undefined ? 'src/envfront.d.ts' : opts.typegen,
+    cacheFile: opts.cacheFile ?? '.envfront/embedded.json',
+    offline: opts.offline ?? process.env.ENVFRONT_OFFLINE === '1',
     optional: opts.optional ?? false,
   }
 }
 
 function verifyOrThrow(envelope: Envelope, r: Resolved, origin: string) {
   const v = verifyEnvelope(envelope, newKeySet(r.publicKeys))
-  if (!v.ok) throw new Error(`[feenv] ${origin}: release failed verification (${v.reason}: ${v.message}). Refusing to embed.`)
+  if (!v.ok) throw new Error(`[envfront] ${origin}: release failed verification (${v.reason}: ${v.message}). Refusing to embed.`)
   const p = v.value.payload
   if (p.project !== r.projectId || p.env !== r.environment) {
-    throw new Error(`[feenv] ${origin}: release is for ${p.project}/${p.env}, expected ${r.projectId}/${r.environment}`)
+    throw new Error(`[envfront] ${origin}: release is for ${p.project}/${p.env}, expected ${r.projectId}/${r.environment}`)
   }
   return v.value
 }
@@ -105,7 +105,7 @@ export async function loadEnvelope(
       c = readJson<CacheFile>(cachePath)
     } catch (e) {
       // A corrupt cache file is not a verification failure: ignore it (the network path or giveUp decides).
-      log.warn(`[feenv] ignoring unreadable cache ${r.cacheFile}: ${(e as Error).message}`)
+      log.warn(`[envfront] ignoring unreadable cache ${r.cacheFile}: ${(e as Error).message}`)
       return null
     }
     if (!c || c.projectId !== r.projectId || c.environment !== r.environment || !c.envelope) return null
@@ -116,7 +116,7 @@ export async function loadEnvelope(
     return { envelope, keys: Object.keys(verified.payload.values).sort(), source }
   }
   const giveUp = (reason: string): null => {
-    const msg = `[feenv] nothing to embed for ${r.projectId}/${r.environment}: ${reason}`
+    const msg = `[envfront] nothing to embed for ${r.projectId}/${r.environment}: ${reason}`
     if (command === 'build' && !r.optional) throw new Error(msg + ' (set optional: true to allow building without an embedded release)')
     log.warn(msg)
     return null
@@ -125,7 +125,7 @@ export async function loadEnvelope(
   if (r.offline) {
     const c = readCache()
     if (c) return finish(c, 'cache')
-    return giveUp('FEENV_OFFLINE set and no cache at ' + r.cacheFile)
+    return giveUp('ENVFRONT_OFFLINE set and no cache at ' + r.cacheFile)
   }
   if (!fetchFn) return giveUp('fetch is not available')
   const url = `${r.baseUrl}/v1/p/${encodeURIComponent(r.projectId)}/${encodeURIComponent(r.environment)}/latest`
@@ -140,16 +140,16 @@ export async function loadEnvelope(
       mkdirSync(dirname(cachePath), { recursive: true })
       const c: CacheFile = { projectId: r.projectId, environment: r.environment, fetched_at: new Date().toISOString(), envelope }
       writeFileSync(cachePath, JSON.stringify(c, null, 2) + '\n')
-      log.info(`[feenv] embedded ${r.projectId}/${r.environment} v${verifyOrThrow(envelope, r, 'network').payload.version} from ${r.baseUrl}`)
+      log.info(`[envfront] embedded ${r.projectId}/${r.environment} v${verifyOrThrow(envelope, r, 'network').payload.version} from ${r.baseUrl}`)
       return out
     }
   } catch (e) {
-    if ((e as Error).message?.startsWith('[feenv]')) throw e // verification failures are fatal
+    if ((e as Error).message?.startsWith('[envfront]')) throw e // verification failures are fatal
     networkError = (e as Error).message
   }
   const cached = readCache()
   if (cached) {
-    log.warn(`[feenv] fetch failed (${networkError}); using cached release from ${r.cacheFile}`)
+    log.warn(`[envfront] fetch failed (${networkError}); using cached release from ${r.cacheFile}`)
     return finish(cached, 'cache')
   }
   return giveUp(networkError ?? 'unknown error')
@@ -158,9 +158,9 @@ export async function loadEnvelope(
 export function renderTypes(keys: string[]): string {
   const union = keys.length ? keys.map((k) => JSON.stringify(k)).join(' | ') : 'never'
   return [
-    '// Generated by @feenv/vite. Do not edit.',
-    `export type FeenvKey = ${union}`,
-    'export type FeenvEnv = { [K in FeenvKey]: string }',
+    '// Generated by @envfront/vite. Do not edit.',
+    `export type EnvfrontKey = ${union}`,
+    'export type EnvfrontEnv = { [K in EnvfrontKey]: string }',
     '',
     'declare global {',
     `  const ${EMBEDDED_GLOBAL}: string | undefined`,
@@ -171,10 +171,10 @@ export function renderTypes(keys: string[]): string {
   ].join('\n')
 }
 
-export default function feenv(opts: FeenvViteOptions = {}): Plugin {
+export default function envfront(opts: EnvfrontViteOptions = {}): Plugin {
   const log = opts.logger ?? { warn: (m: string) => console.warn(m), info: (m: string) => console.info(m) }
   return {
-    name: 'feenv',
+    name: 'envfront',
     async config(userConfig, { command }) {
       const root = resolve(userConfig.root ?? process.cwd())
       const r = resolveOptions(root, opts)

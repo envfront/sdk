@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/core",
+  "name": "@envfront/core",
   "version": "0.0.0",
-  "description": "feenv runtime env client: verifies Ed25519-signed env releases, realtime updates via SSE, no rebuild.",
+  "description": "envfront runtime env client: verifies Ed25519-signed env releases, realtime updates via SSE, no rebuild.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -38,7 +38,7 @@
     "config",
     "frontend",
     "ed25519",
-    "feenv"
+    "envfront"
   ],
   "typesVersions": {
     "*": {

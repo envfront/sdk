@@ -1,7 +1,7 @@
 {
   "projectId": "prj_01HX8KTESTVECTOR",
   "environments": { "default": "production" },
-  "publicKeys": ["ed25519:Pqto9XgF2hOAAEm64lw8b8x2MHTMy3gPPv65CDSV81c"],
+  "publicKeys": ["ed25519:VfL0KH0RHav_3TIEC4ihThj8-cp6QI0Tc1AzWqECB8I"],
   "baseUrl": "http://localhost:51528",
   "cdnUrl": "http://localhost:45089"
 }

@@ -17,8 +17,8 @@ jobs:
       - run: bun run build
       - run: bun run typecheck
       - run: bun test
-      # fails when @feenv/core/light > 8 KB gz or @feenv/core > 14 KB gz
+      # fails when @envfront/core/light > 8 KB gz or @envfront/core > 14 KB gz
       - run: bun run size
       - run: bun run build:examples
         env:
-          FEENV_OFFLINE: "1"
+          ENVFRONT_OFFLINE: "1"

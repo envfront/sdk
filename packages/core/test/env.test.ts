@@ -113,7 +113,7 @@ describe('persistence', () => {
     await a.ready
     expect(a.version).toBe(2)
     a.close()
-    expect(storage.getItem(`feenv:${PROJECT}:${ENV}`)).toContain('"version":2')
+    expect(storage.getItem(`envfront:${PROJECT}:${ENV}`)).toContain('"version":2')
 
     const b = createEnv<Values>(base({ storage, fetch: fn, autoStart: false }))
     expect(b.version).toBe(2)
@@ -124,14 +124,14 @@ describe('persistence', () => {
 
   test('persisted newer than embedded wins; persisted older is ignored quietly', () => {
     const storage = new MemoryStorage()
-    storage.setItem(`feenv:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: h2, envelope: v2 }))
+    storage.setItem(`envfront:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: h2, envelope: v2 }))
     const a = createEnv<Values>(base({ storage, embedded: v1, autoStart: false }))
     const ca = collect(a)
     expect(a.version).toBe(2)
     a.close()
 
     const storage2 = new MemoryStorage()
-    storage2.setItem(`feenv:${PROJECT}:${ENV}`, JSON.stringify({ version: 1, hash: h1, envelope: v1 }))
+    storage2.setItem(`envfront:${PROJECT}:${ENV}`, JSON.stringify({ version: 1, hash: h1, envelope: v1 }))
     const errors: EnvError[] = []
     const b = createEnv<Values>({ ...base({ storage: storage2, embedded: v2, autoStart: false }) })
     b.on('error', (e) => errors.push(e))
@@ -145,13 +145,13 @@ describe('persistence', () => {
     const storage = new MemoryStorage()
     const bytes = envelopeBytes(v2)
     bytes[5]! ^= 1
-    storage.setItem(`feenv:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: h2, envelope: { ...v2, payload: b64urlEncode(bytes) } }))
+    storage.setItem(`envfront:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: h2, envelope: { ...v2, payload: b64urlEncode(bytes) } }))
     const errors: EnvError[] = []
     const env = createEnv<Values>(base({ storage, autoStart: false }))
     env.on('error', (e) => errors.push(e))
     // error was emitted synchronously during boot, before listeners existed: state must be clean
     expect(env.version).toBe(0)
-    expect(storage.getItem(`feenv:${PROJECT}:${ENV}`)).toBeNull()
+    expect(storage.getItem(`envfront:${PROJECT}:${ENV}`)).toBeNull()
     env.close()
   })
 

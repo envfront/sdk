@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
-  import { envStore, envMeta, getEnvContext } from '@feenv/svelte'
-  import type { EnvError, EnvGap } from '@feenv/core'
+  import { envStore, envMeta, getEnvContext } from '@envfront/svelte'
+  import type { EnvError, EnvGap } from '@envfront/core'
 
   const env = getEnvContext()
   const snap = envStore(env)
@@ -18,7 +18,7 @@
 </script>
 
 <main style="font-family: system-ui; max-width: 720px; margin: 2rem auto; line-height: 1.5">
-  <h1>feenv svelte example</h1>
+  <h1>envfront svelte example</h1>
   <p>
     <strong>{env.projectId}</strong> / {env.environment} · version <code>{$snap.version}</code> · hash <code>{$snap.hash.slice(0, 19)}…</code>
     · source <code>{$meta.source}</code>{#if $meta.stale}<span style="color: darkorange"> · stale</span>{/if}

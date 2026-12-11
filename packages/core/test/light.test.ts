@@ -75,7 +75,7 @@ describe('light: createEnv', () => {
 
   test('persisted newer than embedded wins; SSE release applied; rollback rejected', async () => {
     const storage = new MemoryStorage()
-    storage.setItem(`feenv:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: 'h', envelope: v2 }))
+    storage.setItem(`envfront:${PROJECT}:${ENV}`, JSON.stringify({ version: 2, hash: 'h', envelope: v2 }))
     const { fn } = mockFetch(() => new Response(null, { status: 304 }))
     const env = createEnv(base({ embedded: v1, storage, fetch: fn }))
     const errors: string[] = []

@@ -1,10 +1,10 @@
-// Bundles each @feenv/core entry with all deps, minified, and reports gzip size.
+// Bundles each @envfront/core entry with all deps, minified, and reports gzip size.
 // Exits 1 when an entry exceeds its budget (used by CI).
 import { gzipSync } from 'bun'
 
 const ENTRIES: Array<{ name: string; file: string; budget: number }> = [
-  { name: '@feenv/core', file: 'index.ts', budget: 14 * 1024 },
-  { name: '@feenv/core/light', file: 'light.ts', budget: 8 * 1024 },
+  { name: '@envfront/core', file: 'index.ts', budget: 14 * 1024 },
+  { name: '@envfront/core/light', file: 'light.ts', budget: 8 * 1024 },
 ]
 
 let over = false

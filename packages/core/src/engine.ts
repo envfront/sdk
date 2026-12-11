@@ -78,7 +78,7 @@ export interface EnvConfig {
   environment: string | (() => string)
   /** Trust anchor. "ed25519:<base64url>" strings. Never fetched from the server. */
   publicKeys: readonly string[]
-  /** Envelope embedded at build time by @feenv/vite (object or JSON string). */
+  /** Envelope embedded at build time by @envfront/vite (object or JSON string). */
   embedded?: Envelope | string | null
   /** Subscribe to SSE. Default true. */
   realtime?: boolean
@@ -95,12 +95,12 @@ export interface EnvConfig {
   /** Start network activity immediately. Default true. */
   autoStart?: boolean
   /**
-   * Enables the development helpers: `env.override()` and `?__feenv_env=<slug>`.
+   * Enables the development helpers: `env.override()` and `?__envfront_env=<slug>`.
    * Set to `import.meta.env.DEV` so they are compiled out of production builds. Default false:
    * `override()` is a no-op that emits an `override_disabled` error.
    */
   devOverrides?: boolean
-  /** @deprecated Use devOverrides. Honours ?__feenv_env=<slug> in location.search. Default false. */
+  /** @deprecated Use devOverrides. Honours ?__envfront_env=<slug> in location.search. Default false. */
   allowQueryOverride?: boolean
   /** Injectable for tests / non-browser runtimes. */
   fetch?: typeof fetch
@@ -172,7 +172,7 @@ function resolveEnvironment(config: EnvConfig): string {
     try {
       const search = (globalThis as { location?: { search?: string } }).location?.search
       if (search) {
-        const q = new URLSearchParams(search).get('__feenv_env')
+        const q = new URLSearchParams(search).get('__envfront_env')
         if (q) return q
       }
     } catch {
@@ -183,7 +183,7 @@ function resolveEnvironment(config: EnvConfig): string {
   try {
     return config.environment()
   } catch (err) {
-    throw new Error(`feenv: environment() threw: ${err instanceof Error ? err.message : String(err)}`)
+    throw new Error(`envfront: environment() threw: ${err instanceof Error ? err.message : String(err)}`)
   }
 }
 
@@ -201,15 +201,15 @@ function parseEmbedded(embedded: EnvConfig['embedded']): Envelope | null {
 
 /** Validates the parts of the config that are the same for every verifier. Throws on misconfiguration. */
 export function validateConfig(config: EnvConfig): void {
-  if (!config || typeof config.projectId !== 'string' || !config.projectId) throw new Error('feenv: projectId required')
-  if (!Array.isArray(config.publicKeys) || config.publicKeys.length === 0) throw new Error('feenv: publicKeys required')
+  if (!config || typeof config.projectId !== 'string' || !config.projectId) throw new Error('envfront: projectId required')
+  if (!Array.isArray(config.publicKeys) || config.publicKeys.length === 0) throw new Error('envfront: publicKeys required')
 }
 
 export function createEnvWith<T extends EnvValues = EnvValues>(config: EnvConfig, verifier: Verifier): Env<T> {
   validateConfig(config)
   const projectId = config.projectId
   const environment = resolveEnvironment(config)
-  if (!environment) throw new Error('feenv: environment required')
+  if (!environment) throw new Error('envfront: environment required')
   const baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '')
   const realtime = config.realtime ?? true
   const pollInterval = Math.max(config.timing?.minPollMs ?? MIN_POLL, config.pollInterval ?? DEFAULT_POLL)
@@ -227,7 +227,7 @@ export function createEnvWith<T extends EnvValues = EnvValues>(config: EnvConfig
     config.EventSource ?? ((globalThis as { EventSource?: EventSourceCtor }).EventSource ?? undefined)
   const storage = resolveStorage(config.persist ?? 'localStorage', config.storage)
   const doc = (globalThis as { document?: Document }).document
-  const storageKey = `feenv:${projectId}:${environment}`
+  const storageKey = `envfront:${projectId}:${environment}`
   const urlBase = `${baseUrl}/v1/p/${encodeURIComponent(projectId)}/${encodeURIComponent(environment)}`
 
   let snap: EnvSnapshot<T> = { values: freezeValues<T>({} as Readonly<Partial<T>>), version: 0, hash: '' }
@@ -262,7 +262,7 @@ export function createEnvWith<T extends EnvValues = EnvValues>(config: EnvConfig
     } catch (err) {
       // listener errors must never break the env
       try {
-        console.error('[feenv] listener threw', err)
+        console.error('[envfront] listener threw', err)
       } catch {
         /* ignore */
       }

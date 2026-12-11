@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
-import { createEnv, type Envelope, type EnvError } from '@feenv/core'
-import { EnvProvider, useEnv } from '@feenv/react'
+import { createEnv, type Envelope, type EnvError } from '@envfront/core'
+import { EnvProvider, useEnv } from '@envfront/react'
 
 interface Props {
   config: { projectId: string; environment: string; publicKeys: string[]; baseUrl: string }

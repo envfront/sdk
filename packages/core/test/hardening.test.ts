@@ -118,9 +118,9 @@ describe('dev-only helpers', () => {
     env.close()
   })
 
-  test('?__feenv_env is ignored unless devOverrides/allowQueryOverride', () => {
+  test('?__envfront_env is ignored unless devOverrides/allowQueryOverride', () => {
     const desc = Object.getOwnPropertyDescriptor(globalThis, 'location')
-    Object.defineProperty(globalThis, 'location', { value: { search: '?__feenv_env=staging' }, configurable: true, writable: true })
+    Object.defineProperty(globalThis, 'location', { value: { search: '?__envfront_env=staging' }, configurable: true, writable: true })
     try {
       const a = createEnv<Values>({ ...cfg() })
       expect(a.environment).toBe(ENV)

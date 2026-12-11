@@ -1,40 +1,40 @@
-# frontend-env-sdk
+# envfront SDK
 
-Client SDKs for feenv (runtime env for the frontend, end-to-end signed by the customer's key, realtime refresh without rebuild).
+Client SDKs for envfront (runtime env for the frontend, end-to-end signed by the customer's key, realtime refresh without rebuild).
 
-| Package                          | What                                                                        | Size (min+gz) |
-| -------------------------------- | --------------------------------------------------------------------------- | ------------- |
-| [`@feenv/core`](packages/core)   | `createEnv()`: verify Ed25519 releases, fetch/SSE/polling, persist, expiry  | 13.1 KB       |
-| `@feenv/core/light`              | Same API on WebCrypto, zero deps, async verify                              | 5.6 KB        |
-| [`@feenv/react`](packages/react) | `EnvProvider`, `useEnv`, `useEnvValue`, `useEnvInstance`                    | < 1 KB        |
-| [`@feenv/vue`](packages/vue)     | `EnvProvider`, `provideEnv`, `useEnv`, `useEnvValue`, `useEnvMeta`          | 0.6 KB        |
-| [`@feenv/svelte`](packages/svelte) | `envStore`, `envValue`, `envMeta`, `ready`, `EnvProvider.svelte` (Svelte 4/5) | 0.4 KB     |
-| [`@feenv/vite`](packages/vite)   | Build-time embed of the latest verified release + key typegen               | node only     |
-| [`@feenv/node`](packages/node)   | `fetchEnv()` with cache/ETag for SSR & edge, `createNodeEnv()` polling      | node only     |
+| Package                               | What                                                                          | Size (min+gz) |
+| ------------------------------------- | ----------------------------------------------------------------------------- | ------------- |
+| [`@envfront/core`](packages/core)     | `createEnv()`: verify Ed25519 releases, fetch/SSE/polling, persist, expiry    | 13.1 KB       |
+| `@envfront/core/light`                | Same API on WebCrypto, zero deps, async verify                                | 5.6 KB        |
+| [`@envfront/react`](packages/react)   | `EnvProvider`, `useEnv`, `useEnvValue`, `useEnvInstance`                      | < 1 KB        |
+| [`@envfront/vue`](packages/vue)       | `EnvProvider`, `provideEnv`, `useEnv`, `useEnvValue`, `useEnvMeta`            | 0.6 KB        |
+| [`@envfront/svelte`](packages/svelte) | `envStore`, `envValue`, `envMeta`, `ready`, `EnvProvider.svelte` (Svelte 4/5) | 0.4 KB        |
+| [`@envfront/vite`](packages/vite)     | Build-time embed of the latest verified release + key typegen                 | node only     |
+| [`@envfront/node`](packages/node)     | `fetchEnv()` with cache/ETag for SSR & edge, `createNodeEnv()` polling        | node only     |
 
-Examples: `examples/vite-react` (Vite + React, embed via plugin), `examples/next-app` (Next.js SSR with `@feenv/node` + client hydration), `examples/hostname-env` (environment chosen by hostname, `onStale: 'reject'`), `examples/vue-vite`, `examples/svelte-vite`.
+Examples: `examples/vite-react` (Vite + React, embed via plugin), `examples/next-app` (Next.js SSR with `@envfront/node` + client hydration), `examples/hostname-env` (environment chosen by hostname, `onStale: 'reject'`), `examples/vue-vite`, `examples/svelte-vite`.
 
 ## Quickstart
 
 ```sh
-bun add @feenv/core @feenv/react
-bun add -d @feenv/vite
+bun add @envfront/core @envfront/react
+bun add -d @envfront/vite
 ```
 
 ```ts
 // vite.config.ts
-import feenv from '@feenv/vite'
-export default defineConfig({ plugins: [react(), feenv()] })   // reads feenv.json (written by `feenv init`)
+import envfront from '@envfront/vite'
+export default defineConfig({ plugins: [react(), envfront()] })   // reads envfront.json (written by `envfront init`)
 
 // src/env.ts
-import { createEnv } from '@feenv/core'
-export const env = createEnv<FeenvEnv>({ ...__FEENV_CONFIG__, embedded: __FEENV_EMBEDDED__ })
+import { createEnv } from '@envfront/core'
+export const env = createEnv<EnvfrontEnv>({ ...__ENVFRONT_CONFIG__, embedded: __ENVFRONT_EMBEDDED__ })
 
 // App.tsx
 const apiUrl = useEnvValue('API_URL')
 ```
 
-Publish a new release (dashboard or `feenv publish`) and every open tab updates within a second; nothing is rebuilt. A release the server (or anyone) alters fails the signature check and is ignored.
+Publish a new release (dashboard or `envfront publish`) and every open tab updates within a second; nothing is rebuilt. A release the server (or anyone) alters fails the signature check and is ignored.
 
 ## Develop
 
@@ -44,10 +44,10 @@ bun run build            # core (index + light) -> react -> vite -> node (tsup, 
 bun test                 # bun:test; DOM via happy-dom preload for react tests
 bun run typecheck
 bun run size             # gzip budgets: light <= 8 KB, default <= 14 KB (exit 1 when over)
-FEENV_OFFLINE=1 bun run build:examples
+ENVFRONT_OFFLINE=1 bun run build:examples
 bun run changeset        # changesets; `bun run version`, `bun run release` (CI)
 ```
 
 CI: `.github/workflows/ci.yml` runs all of the above.
 
-Wire format and verification rules: `../frontend-env-plan/03-security-model.md`. Interop vectors generated by `../frontend-env/backend/pkg/bundle`: `packages/core/test/vectors/bundle.json`.
+Wire format and verification rules: <https://envfront.app/docs>. Interop vectors generated by the Go reference implementation [`github.com/envfront/bundle`](https://github.com/envfront/bundle): `packages/core/test/vectors/bundle.json`.

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import feenv from '@feenv/vite'
+import envfront from '@envfront/vite'
 
 export default defineConfig({
-  plugins: [svelte(), feenv()],
+  plugins: [svelte(), envfront()],
 })

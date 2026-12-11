@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/vue",
+  "name": "@envfront/vue",
   "version": "0.0.0",
-  "description": "Vue 3 bindings for @feenv/core: EnvProvider, provideEnv, useEnv, useEnvValue, useEnvMeta.",
+  "description": "Vue 3 bindings for @envfront/core: EnvProvider, provideEnv, useEnv, useEnvValue, useEnvMeta.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -25,11 +25,11 @@
     "size": "bun run scripts/size.ts"
   },
   "peerDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "vue": ">=3.3"
   },
   "devDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "@vue/test-utils": "^2.4.6",
     "vue": "^3.5.0"
   }

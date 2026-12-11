@@ -8,5 +8,5 @@ export default defineConfig({
   clean: true,
   target: 'node20',
   treeshake: true,
-  external: ['@feenv/core'],
+  external: ['@envfront/core'],
 })

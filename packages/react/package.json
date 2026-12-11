@@ -1,7 +1,7 @@
 {
-  "name": "@feenv/react",
+  "name": "@envfront/react",
   "version": "0.0.0",
-  "description": "React bindings for @feenv/core: EnvProvider, useEnv, useEnvValue.",
+  "description": "React bindings for @envfront/core: EnvProvider, useEnv, useEnvValue.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -24,11 +24,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "react": ">=18"
   },
   "devDependencies": {
-    "@feenv/core": "workspace:*",
+    "@envfront/core": "workspace:*",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19.0.0",

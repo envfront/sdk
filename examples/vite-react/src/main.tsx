@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { EnvProvider } from '@feenv/react'
+import { EnvProvider } from '@envfront/react'
 import { env } from './env'
 import { App } from './App'
 

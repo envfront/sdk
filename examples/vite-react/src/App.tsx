@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useEnv } from '@feenv/react'
-import type { EnvError, EnvGap } from '@feenv/core'
+import { useEnv } from '@envfront/react'
+import type { EnvError, EnvGap } from '@envfront/core'
 import { env } from './env'
 
 export function App() {
@@ -22,7 +22,7 @@ export function App() {
 
   return (
     <main style={{ fontFamily: 'system-ui', maxWidth: 720, margin: '2rem auto', lineHeight: 1.5 }}>
-      <h1>feenv example</h1>
+      <h1>envfront example</h1>
       <p>
         <strong>{env.projectId}</strong> / {env.environment} · version <code>{version}</code> · hash <code>{hash.slice(0, 19)}…</code>
       </p>

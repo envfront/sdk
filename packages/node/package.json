@@ -1,8 +1,18 @@
 {
   "name": "@envfront/node",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "envfront for servers and edge: fetch + verify a signed release with caching, or a long-lived polling env.",
   "license": "MIT",
+  "homepage": "https://envfront.app/docs/sdk.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/envfront/sdk.git",
+    "directory": "packages/node"
+  },
+  "bugs": "https://github.com/envfront/sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -27,7 +37,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@envfront/core": "workspace:*"
+    "@envfront/core": "workspace:^"
   },
   "keywords": [
     "env",

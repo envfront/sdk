@@ -14,7 +14,8 @@
     "size": "bun run --filter '@envfront/core' size && bun run --filter '@envfront/vue' size && bun run --filter '@envfront/svelte' size",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "bun run build && changeset publish",
+    "release:check": "bun scripts/release.ts",
+    "release": "bun scripts/release.ts --publish",
     "clean": "rm -rf packages/*/dist examples/*/dist examples/*/.next"
   },
   "devDependencies": {

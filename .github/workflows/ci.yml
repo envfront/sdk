@@ -19,6 +19,8 @@ jobs:
       - run: bun test
       # fails when @envfront/core/light > 8 KB gz or @envfront/core > 14 KB gz
       - run: bun run size
+      # packs the packages, installs the tarballs with npm in an empty project and imports them
+      - run: bun scripts/release.ts --no-build
       - run: bun run build:examples
         env:
           ENVFRONT_OFFLINE: "1"

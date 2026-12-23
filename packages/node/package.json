@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "envfront for servers and edge: fetch + verify a signed release with caching, or a long-lived polling env.",
   "license": "MIT",
-  "homepage": "https://envfront.app/docs/sdk.md",
+  "homepage": "https://envfront.app/docs/sdk",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/envfront/sdk.git",

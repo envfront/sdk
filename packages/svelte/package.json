@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Svelte stores and EnvProvider for @envfront/core.",
   "license": "MIT",
-  "homepage": "https://envfront.app/docs/sdk.md",
+  "homepage": "https://envfront.app/docs/sdk",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/envfront/sdk.git",

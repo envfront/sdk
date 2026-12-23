@@ -35,7 +35,7 @@ env.close()
 | Entry                  | Crypto                             | Verify | Embedded apply                              | Size (min+gz) | Runtime                                                    |
 | ---------------------- | ---------------------------------- | ------ | ------------------------------------------- | ------------- | ---------------------------------------------------------- |
 | `@envfront/core`       | `@noble/ed25519` + `@noble/hashes` | sync   | before `createEnv` returns                  | 13.1 KB       | any ES2020 runtime                                         |
-| `@envfront/core/light` | WebCrypto (SubtleCrypto Ed25519)   | async  | right after verification resolves (`ready`) | 5.6 KB        | Chrome 113+, Safari 17+, Firefox 130+, Node 20+, Bun, Deno |
+| `@envfront/core/light` | WebCrypto (SubtleCrypto Ed25519)   | async  | right after verification resolves (`ready`) | 5.9 KB        | Chrome 113+, Safari 17+, Firefox 130+, Node 20+, Bun, Deno |
 
 Same API, same rules, same tests. Pick `light` when bundle size matters and your browser floor supports Ed25519 in WebCrypto; on a runtime without it every release is rejected with reason `unsupported` and `env.all()` stays empty (misconfiguration, not a data problem; it is reported, never thrown). The default entry applies `embedded` synchronously, so the first render already has values; with `light`, render after `await env.ready` (or use `<EnvProvider fallback>` from `@envfront/react`).
 

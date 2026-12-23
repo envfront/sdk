@@ -57,7 +57,10 @@ describe('boot', () => {
     env.close()
   })
 
-  test('fetch latest applies, sends If-None-Match next time, handles 304', async () => {
+  test('outside a page: fetch latest applies, sends If-None-Match next time, handles 304', async () => {
+    const g = globalThis as unknown as Record<string, unknown>
+    const saved = g.document // the React tests, in the same process, leave one behind
+    delete g.document
     let n = 0
     const { fn, calls } = mockFetch((url) => {
       n++
@@ -75,6 +78,28 @@ describe('boot', () => {
     expect(env.version).toBe(1)
     expect(c.errors).toEqual([])
     env.close()
+    if (saved !== undefined) g.document = saved
+  })
+
+  test('in a page: no If-None-Match of our own (it would cost a CORS preflight), the browser cache revalidates', async () => {
+    const g = globalThis as unknown as Record<string, unknown>
+    const saved = g.document
+    g.document = { visibilityState: 'visible', addEventListener() {}, removeEventListener() {} }
+    try {
+      const { fn, calls } = mockFetch(() => json(v1, 200, { etag: `"${h1}"` }))
+      const env = createEnv<Values>(base({ embedded: v1, fetch: fn, realtime: false, pollInterval: 1_000_000 }))
+      await env.refresh()
+      await env.refresh()
+      expect(calls.length).toBeGreaterThanOrEqual(2)
+      for (const c of calls) {
+        expect(c.init!.cache).toBe('no-cache')
+        expect(Object.keys(c.init!.headers as Record<string, string>)).toEqual(['accept'])
+      }
+      env.close()
+    } finally {
+      if (saved === undefined) delete g.document
+      else g.document = saved
+    }
   })
 
   test('404 -> not_found error, ready still resolves, no values', async () => {

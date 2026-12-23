@@ -382,9 +382,12 @@ export function createEnvWith<T extends EnvValues = EnvValues>(config: EnvConfig
     inflight = (async () => {
       if (!fetchFn || closed) return
       try {
-        const headers: Record<string, string> = { accept: 'application/json' }
-        if (etag) headers['if-none-match'] = etag
-        const res = await fetchFn(`${urlBase}/latest`, { headers })
+        // A page never sets If-None-Match itself: across origins that costs a preflight, which no CDN caches, so it
+        // goes all the way to the origin. `no-cache` has the browser's own cache revalidate with the ETag instead.
+        const init: RequestInit = { headers: { accept: 'application/json' } }
+        if (doc) init.cache = 'no-cache'
+        else if (etag) (init.headers as Record<string, string>)['if-none-match'] = etag
+        const res = await fetchFn(`${urlBase}/latest`, init)
         if (res.status === 304) return
         if (res.status === 404) {
           emitError({ reason: 'not_found', message: 'no release published for this environment', source: 'network' })

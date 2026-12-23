@@ -217,7 +217,9 @@ describe('verification matrix via fetch', () => {
     r.env.close()
   })
   test('modified sig -> bad_sig', async () => {
-    const r = await run({ ...v1, sig: v1.sig.slice(0, -2) + 'AA' })
+    // not the last characters: they hold the signature's top byte, which already is 0 in one signature of 16
+    const sig = (v1.sig[0] === 'A' ? 'B' : 'A') + v1.sig.slice(1)
+    const r = await run({ ...v1, sig })
     expect(r.errors[0]?.reason).toBe('bad_sig')
     r.env.close()
   })
